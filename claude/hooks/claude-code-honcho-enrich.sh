@@ -76,7 +76,8 @@ fetch_representation() {
     | jq -r '.representation // empty' 2>/dev/null
 }
 
-prefs_content=$(fetch_representation "$PREFERENCES_PEER" '{"include_most_frequent":true,"max_conclusions":50}')
+# Style preferences live in ~/.claude/CLAUDE.md, so the preferences peer is not injected here.
+prefs_content=""
 project_content=$(fetch_representation "$project_peer" '{"include_most_frequent":true,"max_conclusions":50}')
 
 # If both empty, skip the injection
